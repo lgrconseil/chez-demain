@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chez Demain : visitez votre logement tel qu'il sera</title>
+<meta name="description" content="Avant d'acheter ou de lancer les travaux, marchez dans votre futur logement en 3D, comparez deux aménagements et voyez ce que chacun coûte.">
+<meta name="theme-color" content="#f4dcd3">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="marque" href="./">Chez Demain</a>
+  <nav aria-label="Principal">
+    <a href="#deroule">Comment ça se passe</a>
+    <a href="#offres">Prix</a>
+    <a href="#questions">Questions</a>
+    <a class="bouton" href="#projet">Raconter mon projet</a>
+  </nav>
+</header>
+
+<main id="contenu">
+  <section class="accroche">
+    <h1>Visitez votre logement tel qu'il sera.</h1>
+    <p>Avant d'acheter ou de lancer les travaux, marchez dans votre futur chez-vous en 3D, comparez deux aménagements et voyez ce que chacun coûte.</p>
+  </section>
+
+  <figure class="glisse" style="--p:24%">
+    <div class="cadre">
+      <img class="apres" id="apres" src="img/demain-jour.jpg" width="1600" height="1000" alt="Le même séjour après projet : cuisine ouverte rouge brique, plan en chêne qui sert de table, trois tabourets.">
+      <img class="avant" src="img/aujourdhui.jpg" width="1600" height="1000" alt="Le séjour actuel : une table, deux chaises, et la cuisine enfermée dans un couloir.">
+      <span class="etiquette g">Aujourd'hui</span>
+      <span class="etiquette d">Demain</span>
+      <span class="barre" aria-hidden="true"></span>
+      <input type="range" id="curseur" min="0" max="100" value="24" aria-label="Comparer aujourd'hui et demain">
+    </div>
+    <figcaption>
+      <span>Faites glisser. Appartement de 33 m² en bord de mer, notre projet d'étude, en image de synthèse.</span>
+      <span class="moment" role="group" aria-label="Lumière">
+        <button type="button" data-img="img/demain-jour.jpg" aria-pressed="true">Le matin</button>
+        <button type="button" data-img="img/demain-soir.jpg" aria-pressed="false">Le soir</button>
+      </span>
+    </figcaption>
+  </figure>
+
+  <section class="recu">
+    <div class="texte">
+      <h2>Vous recevez un lien. Derrière, il y a votre logement.</h2>
+      <p>Vous l'ouvrez sur un ordinateur, une tablette ou un téléphone, sans rien installer. Vous vous y déplacez à votre rythme et vous l'envoyez à qui vous voulez : conjoint, parents, artisan, banquier.</p>
+      <ul class="points">
+        <li><b>L'existant</b>, relevé et mesuré sur place.</li>
+        <li><b>Deux aménagements</b> à comparer d'un clic, meubles, portes et lumières compris.</li>
+        <li><b>Un budget poste par poste</b> pour chaque version, en fourchette, à confronter à vos devis.</li>
+      </ul>
+    </div>
+    <div class="facture">
+      <img src="img/vue-ensemble.jpg" width="1600" height="1000" loading="lazy" alt="Vue d'ensemble de l'appartement aménagé, murs coupés.">
+      <table>
+        <caption>Budget estimé de cet appartement</caption>
+        <tbody>
+          <tr><th scope="row">Séjour et cuisine</th><td>13 750 €</td></tr>
+          <tr><th scope="row">Chambre, dressing, salle d'eau</th><td>4 880 €</td></tr>
+          <tr><th scope="row">Électricité et peinture</th><td>2 050 €</td></tr>
+          <tr><th scope="row">Cave</th><td>3 600 €</td></tr>
+          <tr><th scope="row">Imprévus, 5 %</th><td>1 214 €</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>25 494 €</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="deroule" id="deroule">
+    <h2>Comment ça se passe</h2>
+    <ol>
+      <li><h3>On s'appelle</h3><p>Quinze minutes pour comprendre ce que vous voulez décider. Si nous ne pouvons pas vous aider, nous vous le disons.</p></li>
+      <li><h3>On filme chez vous</h3><p>Une visite, pièce par pièce, avec les mesures. Pas besoin de vider ni de ranger parfaitement.</p></li>
+      <li><h3>Vous visitez</h3><p>Nous vous envoyons l'existant, puis les deux aménagements avec leur budget.</p></li>
+      <li><h3>On ajuste</h3><p>Une série de retouches est comprise. Vous gardez le lien et les fichiers.</p></li>
+    </ol>
+  </section>
+
+  <section class="offres" id="offres">
+    <h2>Prix</h2>
+    <div class="liste">
+      <article class="principale">
+        <h3>Projection</h3>
+        <p class="pour">Vous achetez, ou vous allez faire des travaux.</p>
+        <p class="prix">à partir de <b data-prix="projection">690 €</b></p>
+        <p>L'existant, deux aménagements, le budget poste par poste et une série de retouches.</p>
+        <a class="bouton" href="#projet" data-offre="Projection">Raconter mon projet</a>
+      </article>
+      <article>
+        <h3>Souvenir</h3>
+        <p class="pour">La maison de famille va être vendue ou vidée.</p>
+        <p class="prix">à partir de <b data-prix="souvenir">390 €</b></p>
+        <p>Les pièces telles qu'elles sont, avec leurs objets, pour pouvoir y retourner.</p>
+        <a href="#projet" data-offre="Souvenir">Garder une maison</a>
+      </article>
+      <article>
+        <h3>Professionnels</h3>
+        <p class="pour">Agences, architectes, artisans.</p>
+        <p class="prix"><b>sur devis</b></p>
+        <p>Un bien à montrer, un projet à faire accepter, ou un client à nous adresser.</p>
+        <a href="#projet" data-offre="Professionnel">En parler</a>
+      </article>
+    </div>
+    <p class="note">Le prix exact dépend de la surface et du déplacement. Il est fixé par un devis avant de commencer.</p>
+  </section>
+
+  <section class="questions" id="questions">
+    <h2>Questions</h2>
+    <details open><summary>Le rendu ressemble-t-il à une photo ?</summary><p>Les images de cette page sont en synthèse. Pour votre projet, nous partons d'images filmées chez vous afin de retrouver vos vraies matières et votre lumière. Les meubles ajoutés restent en synthèse, et les miroirs et les vitres sont moins nets que le reste.</p></details>
+    <details><summary>Est-ce que cela remplace un architecte ?</summary><p>Non. Nous vous aidons à choisir et à expliquer. Les mesures sont indicatives : un artisan doit les reprendre avant toute commande, et un mur à ouvrir demande l'avis d'un professionnel de la structure.</p></details>
+    <details><summary>Le budget est-il un devis de travaux ?</summary><p>Non, c'est une estimation pour comparer les options et préparer vos rendez-vous avec les artisans.</p></details>
+    <details><summary>Que faites-vous des images de mon logement ?</summary><p>Elles servent uniquement à votre projet. Nous ne les montrons à personne sans votre accord écrit et nous les supprimons sur demande. Le détail est dans la page <a href="confidentialite.html">Confidentialité</a>.</p></details>
+    <details><summary>Où vous déplacez-vous ?</summary><p><span data-champ="zone">Zone à définir</span>. Plus loin, écrivez-nous quand même.</p></details>
+  </section>
+
+  <section class="projet" id="projet">
+    <div>
+      <h2>Racontez-nous votre projet</h2>
+      <p><span data-champ="interlocuteur">Axel Bao</span> vous répond. Aucun paiement n'est demandé avant un devis signé.</p>
+      <p class="direct" id="direct" hidden></p>
+    </div>
+    <form id="formulaire" novalidate>
+      <div class="deux">
+        <label for="nom">Votre nom<input id="nom" name="nom" autocomplete="name" required></label>
+        <label for="contact">Téléphone ou e-mail<input id="contact" name="contact" required></label>
+      </div>
+      <div class="deux">
+        <label for="type">Votre situation
+          <select id="type" name="type">
+            <option value="Projection">J'achète ou je fais des travaux</option>
+            <option value="Souvenir">Je veux garder une maison de famille</option>
+            <option value="Professionnel">Je suis professionnel</option>
+          </select></label>
+        <label for="lieu">Ville et surface<input id="lieu" name="lieu" placeholder="Lyon, 54 m²"></label>
+      </div>
+      <label for="message">Ce que vous devez décider, et pour quand<textarea id="message" name="message" rows="4"></textarea></label>
+      <button class="bouton" type="submit">Envoyer ma demande</button>
+      <p class="petit">Vos réponses servent seulement à vous recontacter. <a href="confidentialite.html">Confidentialité</a></p>
+      <p id="retour" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span class="marque">Chez Demain</span>
+  <a href="mentions-legales.html">Mentions légales</a>
+  <a href="confidentialite.html">Confidentialité</a>
+</footer>
+</body>
+</html>
