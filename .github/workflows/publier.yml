@@ -11,6 +11,7 @@ concurrency:
   group: pages
 jobs:
   publier:
+    if: ${{ !github.event.repository.private }}   # rien ne part en ligne depuis un dépôt privé
     runs-on: ubuntu-latest
     environment:
       name: github-pages
