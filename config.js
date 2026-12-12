@@ -1,6 +1,10 @@
 /* Tout ce qui change d'une version à l'autre du site est ici.
    Les champs laissés vides bloquent la mise en ligne : voir verifier.mjs. */
 window.CONFIG = {
+  // true : site visible avant l'ouverture, avec un bandeau et sans référencement.
+  // Passer à false pour ouvrir le service : tous les champs obligatoires sont alors exigés.
+  apercu: true,
+
   nom: "Chez Demain",
   interlocuteur: "Axel Bao",
 

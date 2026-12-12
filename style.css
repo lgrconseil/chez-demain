@@ -27,6 +27,7 @@ h3{font-size:1.2rem;font-weight:700;line-height:1.3}
 .bouton:hover{background:var(--volet)}
 .marque{font-family:var(--titre);font-size:1.5rem;color:var(--volet);text-decoration:none}
 
+.apercu{background:var(--volet);color:var(--clair);padding:10px var(--bord);font-size:.95rem;text-align:center}
 .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:20px var(--bord)}
 .haut nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .haut nav a:not(.bouton){color:var(--volet);text-decoration:none;padding:8px 0}

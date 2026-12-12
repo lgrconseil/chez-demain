@@ -5,9 +5,18 @@ const lire = chemin => chemin.split('.').reduce((o, k) => o?.[k], C);
 // Textes issus de config.js ; un champ vide reste visible en jaune pour ne pas être oublié
 $$('[data-champ]').forEach(el => {
   const v = lire(el.dataset.champ);
-  if (v) el.textContent = v; else { el.textContent = 'À compléter'; el.dataset.manque = ''; }
+  if (v) el.textContent = v;
+  else if (C.apercu) el.textContent = 'information publiée à l\'ouverture';
+  else { el.textContent = 'À compléter'; el.dataset.manque = ''; }
 });
 $$('[data-prix]').forEach(el => { el.textContent = C.prix[el.dataset.prix].toLocaleString('fr-FR') + ' €'; });
+
+if (C.apercu) {
+  const b = document.createElement('p');
+  b.className = 'apercu';
+  b.textContent = "Aperçu avant ouverture. Les prix peuvent changer et les demandes ne sont pas encore reçues.";
+  document.body.prepend(b);
+}
 
 // Comparaison aujourd'hui / demain
 const curseur = $('#curseur');
@@ -47,6 +56,6 @@ if (f) {
       const corps = `Nom : ${d.nom}\nContact : ${d.contact}\nSituation : ${d.type}\nVille et surface : ${d.lieu}\n\n${d.message}`;
       location.href = `mailto:${C.email}?subject=${encodeURIComponent('Projet ' + d.type)}&body=${encodeURIComponent(corps)}`;
       retour.textContent = 'Votre messagerie s\'ouvre avec le message prêt. Il reste à appuyer sur Envoyer.';
-    } else retour.textContent = "Le formulaire n'est pas encore relié à une adresse.";
+    } else retour.textContent = "Le service n'est pas encore ouvert : votre demande n'a pas été envoyée.";
   });
 }
